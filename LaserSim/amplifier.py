@@ -698,7 +698,7 @@ def plot_storage_efficiency_vs_pump_intensity(amplifier, axis=None, save=False, 
 
     plot_function(x, y, xlabel, ylabel, title, legend, axis, save, path, save_data, kwargs=kwargs)
 
-def plot_storage_efficiency_vs_pump_time(amplifier, pump_intensity=[], axis=None, save=False, save_data=False, save_path=None, show_title=True, kwargs=None, custom_legend=""):
+def plot_storage_efficiency_vs_pump_time(amplifier, pump_intensity=None, axis=None, save=False, save_data=False, save_path=None, show_title=True, kwargs=None, custom_legend=""):
     """
     Plot the storage efficiency as a function of pump time
     pump_intensity: list of pump intensities in W/m²
@@ -706,9 +706,8 @@ def plot_storage_efficiency_vs_pump_time(amplifier, pump_intensity=[], axis=None
     time_factor = 2
     pump, crystal = amplifier.pump, amplifier.crystal
     pump_duration = time_factor*pump.duration
-    if pump_intensity == []:
-        pump_intensity.append(pump.intensity)
-
+    if pump_intensity is None or len(pump_intensity) == 0:
+        pump_intensity = [pump.intensity]
     storage_efficiency = amplifier.storage_efficiency(pump_intensity=pump_intensity, pump_duration=pump_duration)
 
     x = pump.t_axis*1e3
